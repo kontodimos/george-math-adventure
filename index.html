@@ -57,7 +57,7 @@ function next(){
  const opts=new Set([math.ans]);while(opts.size<4){let n=math.ans+(Math.floor(Math.random()*11)-5)*(Math.random()<.5?1:2);if(n>=0&&n!==math.ans)opts.add(n)}
  [...opts].sort(()=>Math.random()-.5).forEach(n=>{const btn=document.createElement("button");btn.textContent=n;btn.onclick=()=>choose(n,math.ans);$("answers").appendChild(btn)});
  $("story").textContent="Το "+current.name.toLowerCase()+" εμφανίστηκε! Βοήθησέ το να φτάσει στον σταθμό. Λύσε την πράξη!";
- $("message").textContent="Ποια είναι η σωστή απάντηση;";say("Γεια σου! Είμαι το "+current.name+". Πόσο κάνει "+math.q+";");
+ $("message").textContent="Ποια είναι η σωστή απάντηση;";say("Γεια σου! Είμαι το "+current.name+". Πόσο κάνει "+math.q.replace("−"," βγάζω ") .replace("+"," συν ") .replace("×"," επί ") .replace("÷"," δια ")+";");
 }
 function choose(value,correct){
  if(!active||busy)return;busy=true;[...$("answers").children].forEach(b=>b.disabled=true);
