@@ -1,1 +1,43 @@
-
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Η περιπέτεια του Γιώργου</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:14px;background:linear-gradient(#a8e5ff,#e7ffd2);font-family:system-ui,sans-serif;color:#20364a}main{max-width:850px;margin:auto}h1{text-align:center;font-size:clamp(1.5rem,5vw,2.4rem)}.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.pill{background:white;border-radius:24px;padding:8px 13px;font-weight:800;box-shadow:0 2px 7px #0002}.scene{min-height:230px;margin:15px 0;border:5px solid white;border-radius:22px;background:linear-gradient(#83d9ff 0 62%,#75c65b 62%);display:flex;align-items:center;justify-content:space-evenly;gap:4px;overflow:hidden;box-shadow:0 6px 16px #0002}.actor{text-align:center;font-size:clamp(2.8rem,10vw,5.5rem);transition:.3s}.actor small{display:block;font-size:.85rem;font-weight:800}.panel{background:#fff;border-radius:22px;padding:17px;text-align:center;box-shadow:0 4px 15px #0002}#story{font-size:1.05rem;min-height:3em}#question{font-size:clamp(2rem,8vw,3rem);font-weight:950;margin:12px}#answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}button{border:0;border-radius:14px;padding:14px;font-size:1.2rem;font-weight:850;background:#ffd04e;color:#24364b;box-shadow:0 4px 0 #d39c25;cursor:pointer}button:active{transform:translateY(3px);box-shadow:0 1px 0 #d39c25}button:disabled{opacity:.65}.primary{background:#26965f;color:white;box-shadow:0 4px 0 #176b43}#message{font-weight:850;font-size:1.08rem;min-height:2.8em;margin:12px 0 4px}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}.controls button{font-size:1rem}.hidden{display:none!important}.note{text-align:center;font-size:.9rem}
+</style>
+</head><body><main>
+<h1>🐐 Η περιπέτεια του Γιώργου 🐜</h1>
+<div class="stats"><span class="pill">⭐ Πόντοι: <b id="score">0</b></span><span class="pill">❤️ Ζωές: <b id="lives">3</b></span><span class="pill">🌟 Σωστές στη σειρά: <b id="streak">0</b>/3</span></div>
+<div class="scene">
+<div class="actor" id="goat">🐐<small>Κατσικάκι</small></div><div class="actor" id="chicken">🐔<small>Κοτούλα</small></div><div class="actor" id="ant">🐜<small>Μυρμήγκι</small></div><div class="actor hidden" id="special"></div><div class="actor hidden" id="farmer">👨‍🌾<small>Αγρότης</small></div><div class="actor hidden" id="predator">🐺<small>Λύκος</small></div>
+</div>
+<section class="panel">
+<div id="story">Το κατσικάκι τρώει χορταράκι και οι κότες τσιμπολογούν. Το μυρμήγκι ετοιμάζει ένα δύσκολο μαθηματικό!</div>
+<div id="question" class="hidden"></div><div id="answers"></div><div id="message">Πάτησε «Ξεκινάμε!»</div>
+<div class="controls"><button class="primary" id="start">Ξεκινάμε!</button><button id="again" class="hidden">Παίζουμε ξανά</button><button id="sound">🔊 Ήχος: ανοιχτός</button></div>
+</section><p class="note">Παίζεται σε κινητό, tablet και υπολογιστή. Οι πράξεις γίνονται πιο δύσκολες όσο προχωράς!</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let score=0,lives=3,streak=0,round=1,active=false,sound=true,answer=0,wrongCount=0;
+function stats(){$("score").textContent=score;$("lives").textContent=lives;$("streak").textContent=streak}
+function say(t,p=1.8,r=1){if(!sound||!("speechSynthesis"in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="el-GR";u.pitch=p;u.rate=r;speechSynthesis.speak(u)}
+function hide(id){$(id).classList.add("hidden")}function reveal(id){$(id).classList.remove("hidden")}
+function hideAll(){["predator","farmer","special"].forEach(hide)}
+function question(){let max=Math.min(18+round*5,70),a=2+Math.floor(Math.random()*max),b=2+Math.floor(Math.random()*max),c=1+Math.floor(Math.random()*Math.min(15,round+5)),q;
+if(round===1){a=200;b=200;q="200 + 200";answer=400}else{let mode=round%3;if(mode===0){q=a+" + "+b+" + "+c;answer=a+b+c}else if(mode===1){q=a+" × "+b+" + "+c;answer=a*b+c}else{q=a+" + "+b+" × "+c;answer=a+b*c}}
+$("question").textContent=q+" = ?";reveal("question");$("answers").innerHTML="";let opts=new Set([answer]);while(opts.size<4){let v=answer+Math.floor(Math.random()*31)-15;if(v>=0&&v!==answer)opts.add(v)}
+[...opts].sort(()=>Math.random()-.5).forEach(v=>{let btn=document.createElement("button");btn.textContent=v;btn.onclick=()=>choose(v);$("answers").appendChild(btn)});
+$("story").textContent="Το μυρμήγκι μιλάει με τσιριχτή φωνή: «Πάσωκα! Έχω ένα δύσκολο μαθηματικό!»";say("Πάσωκα! Πόσο κάνει "+q+";",2,.9)}
+function next(){hideAll();["goat","chicken","ant"].forEach(reveal);$("answers").innerHTML="";$("message").textContent="";question()}
+function reward(){reveal("farmer");$("story").textContent="Μπράβο! Έρχεται ο αγρότης και δίνει φαγητό στο ζωάκι! 🌾";$("message").textContent="Νόστιμο φαγητό για το ζωάκι!";say("Μπράβο! Ο αγρότης φέρνει φαγητό!");setTimeout(()=>{if(active)next()},1800)}
+function milestone(){if(streak===3){reveal("special");$("special").innerHTML="🐆<small>Λεοπάρδαλη</small>";$("story").textContent="Εμφανίζεται η λεοπάρδαλη και βρυχάται!";$("message").textContent="ΡΡΡΡΡΡ! Η λεοπάρδαλη ήρθε!";say("ΡΡΡΡΡΡ!",.5,.7);setTimeout(()=>{if(active)next()},1900);return true}
+if(streak===6){reveal("special");$("special").innerHTML="🐘<small>Ελέφαντας</small>";$("story").textContent="Ο ελέφαντας σηκώνει την προβοσκίδα του!";$("message").textContent="ΠΡΡΡΡΡΡ! Ο ελέφαντας χαιρετά!";say("ΠΡΡΡΡΡΡ!",.6,.7);setTimeout(()=>{if(active)next()},1900);return true}return false}
+function choose(v){if(!active)return;[...$("answers").children].forEach(b=>b.disabled=true);
+if(v===answer){score+=10;streak++;round++;stats();if(milestone())return;reward()}else{lives--;streak=0;wrongCount++;stats();let kind=wrongCount%2===0?"fox":"wolf";reveal("predator");$("predator").innerHTML=(kind==="fox"?"🦊<small>Αλεπού</small>":"🐺<small>Λύκος</small>");$("story").textContent="Ωχ! Η απάντηση δεν ήταν σωστή. Ο θηρευτής εμφανίζεται!";$("message").textContent=kind==="fox"?"Η αλεπού κυνηγάει την κοτούλα!":"Ο λύκος κυνηγάει το ζωάκι!";say("Ωχ όχι! Δοκίμασε ξανά!");if(lives<=0){setTimeout(end,1400);return}setTimeout(()=>{if(active)next()},1800)}}
+function end(){active=false;hide("question");$("answers").innerHTML="";$("story").textContent="Η περιπέτεια τελείωσε!";$("message").textContent="Μάζεψες "+score+" πόντους! Θέλεις άλλη προσπάθεια;";hide("start");reveal("again");say("Τέλος παιχνιδιού!")}
+function start(){score=0;lives=3;streak=0;round=1;wrongCount=0;active=true;stats();hide("start");hide("again");next()}
+$("start").onclick=start;$("again").onclick=start;$("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"🔊 Ήχος: ανοιχτός":"🔇 Ήχος: κλειστός";if(!sound&&"speechSynthesis"in window)speechSynthesis.cancel()};stats();
+})();
+</script></body></html>
