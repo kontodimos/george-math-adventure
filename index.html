@@ -80,5 +80,7 @@ function start(){score=0;lives=3;saved=0;round=0;active=true;stats();hide("start
 $("start").onclick=start;$("again").onclick=start;
 $("sound").onclick=()=>{sound=!sound;$("sound").textContent=sound?"🔊 Ήχος: ανοιχτός":"🔇 Ήχος: κλειστός";if(!sound&&"speechSynthesis"in window)speechSynthesis.cancel()};
 stats();
+// Show a farm animal immediately on the welcome screen; the first question begins when Start is pressed.
+$("animal").innerHTML=art(animals[0].sprite,animals[0].name);
 })();
 </script></body></html>
