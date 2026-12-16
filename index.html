@@ -71,7 +71,7 @@ function choose(value,correct){
  }else{
  lives--;stats();const p=predators[current.size];$("predator").innerHTML=art(p.sprite,p.name);show("predator");$("predator").classList.add("attack");
  $("story").textContent="Ωχ όχι! Η απάντηση δεν είναι σωστή. Ένας θηρευτής εμφανίστηκε!";
- $("message").textContent=p.line+" 🫣";say("Ωχ όχι! "+p.name+"! Η σωστή απάντηση ήταν "+correct+".");
+ $("message").textContent=p.line+" 🫣";say("Όχι, προσπάθησε στο επόμενο!");
  setTimeout(()=>{$("animal").classList.add("eaten");const splash=document.createElement("div");splash.className="comic-splash";splash.textContent="💥🔴";$("scene").appendChild(splash);const drool=document.createElement("div");drool.className="drool";drool.textContent="💧";$("scene").appendChild(drool);setTimeout(()=>{splash.remove();drool.remove()},850)},950);
  if(lives<=0){setTimeout(end,2100)}else{setTimeout(()=>{if(active)next()},2300)}
  }
