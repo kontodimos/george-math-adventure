@@ -49,7 +49,7 @@ function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).class
 function resetActors(){hide("farmer");hide("predator");hide("psyduck");$("farmer").classList.remove("walk");$("predator").classList.remove("attack");$("animal").className="actor animal";show("animal")}
 function makeQuestion(){
  // Early primary-school arithmetic, basic geometry, and a first encounter with infinity.
- const type=round%5;
+ const type=round%6;
  if(type===0){
    const shapes=[
     {name:"τρίγωνο",sides:3,angles:3,svg:'<svg viewBox="0 0 120 100" role="img" aria-label="Τρίγωνο"><path d="M60 8 8 91h104Z" fill="#ffd45c" stroke="#9a6b16" stroke-width="5" stroke-linejoin="round"/></svg>'},
@@ -64,6 +64,16 @@ function makeQuestion(){
    const infinity=Math.random()<.5;
    if(infinity)return {kind:"infinity",q:"Ποιο σύμβολο δείχνει το άπειρο;",ans:"∞",choices:["∞","8","0","10"],visual:'<span class="infinity-symbol">∞</span><strong>Άπειρο</strong>'};
    return {kind:"infinity",q:"Ποιο είναι μεγαλύτερο;",ans:"∞",choices:["∞","7","12","100"],visual:'<span class="infinity-symbol">∞</span><strong>Το άπειρο δεν τελειώνει</strong>'};
+ }
+ if(type===2){
+   const combined=Math.random()<.5;
+   if(combined){
+     const ask=Math.random()<.5?"πλευρές":"γωνίες";
+     const total=ask==="πλευρές"?3+4:3+4;
+     const visual='<svg viewBox="0 0 120 100" role="img" aria-label="Τρίγωνο"><path d="M28 8 4 88h48Z" fill="#ffd45c" stroke="#9a6b16" stroke-width="4"/></svg><svg viewBox="0 0 120 100" role="img" aria-label="Τετράγωνο"><rect x="18" y="8" width="84" height="84" fill="#78c8f0" stroke="#286b9a" stroke-width="4"/></svg>';
+     return {kind:"mixed",q:"Το τρίγωνο έχει 3 "+ask+" και το τετράγωνο 4. Πόσες έχουν μαζί;",ans:String(total),choices:["5","6","7","8"],visual:visual};
+   }
+   return {kind:"mixed",q:"Ένα τρίγωνο έχει 3 ίσες πλευρές. Κάθε πλευρά είναι 2 εκατοστά. Πόσα εκατοστά είναι η περίμετρός του;",ans:"6",choices:["5","6","8","9"],visual:'<svg viewBox="0 0 120 100" role="img" aria-label="Τρίγωνο με τρεις πλευρές"><path d="M60 7 8 91h104Z" fill="#ffd45c" stroke="#9a6b16" stroke-width="5"/><text x="60" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#553b13">2 εκ.</text><text x="28" y="80" font-size="11" font-weight="bold" fill="#553b13">2</text><text x="89" y="80" font-size="11" font-weight="bold" fill="#553b13">2</text></svg><strong>2 + 2 + 2</strong>'};
  }
  let a,b,op,ans,q;
  const level=Math.min(4,Math.floor(round/5));
