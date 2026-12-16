@@ -90,7 +90,7 @@ function next(){
  choices=[...choices].sort(()=>Math.random()-.5);
  choices.forEach(value=>{const btn=document.createElement("button");btn.textContent=value;btn.onclick=()=>choose(value,math.ans);$("answers").appendChild(btn)});
  const subject=current.article||("το "+current.name.toLowerCase());
- $("story").textContent="Το "+subject+" εμφανίστηκε! Βοήθησέ το να φτάσει στον στάβλο. Απάντησε στην ερώτηση!";
+ $("story").textContent=subject.charAt(0).toUpperCase()+subject.slice(1)+" εμφανίστηκε! Βοήθησέ το να φτάσει στον στάβλο. Απάντησε στην ερώτηση!";
  $("message").textContent="Ποια είναι η σωστή απάντηση;";
  const spoken=math.kind==="math"?math.q.replace("−"," βγάζω ").replace("+"," συν ").replace("×"," επί "):math.q;
  say("Γεια σου! Είμαι "+subject+". "+spoken);
