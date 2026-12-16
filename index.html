@@ -49,7 +49,7 @@ function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).class
 function resetActors(){hide("farmer");hide("predator");hide("psyduck");$("farmer").classList.remove("walk");$("predator").classList.remove("attack");$("animal").className="actor animal";show("animal")}
 function makeQuestion(){
  // Early primary-school arithmetic, basic geometry, and a first encounter with infinity.
- const type=round%6;
+ const type=round%9;
  if(type===0){
    const shapes=[
     {name:"τρίγωνο",sides:3,angles:3,svg:'<svg viewBox="0 0 120 100" role="img" aria-label="Τρίγωνο"><path d="M60 8 8 91h104Z" fill="#ffd45c" stroke="#9a6b16" stroke-width="5" stroke-linejoin="round"/></svg>'},
@@ -74,6 +74,16 @@ function makeQuestion(){
      return {kind:"mixed",q:"Το τρίγωνο έχει 3 "+ask+" και το τετράγωνο 4. Πόσες έχουν μαζί;",ans:String(total),choices:["5","6","7","8"],visual:visual};
    }
    return {kind:"mixed",q:"Ένα τρίγωνο έχει 3 ίσες πλευρές. Κάθε πλευρά είναι 2 εκατοστά. Πόσα εκατοστά είναι η περίμετρός του;",ans:"6",choices:["5","6","8","9"],visual:'<svg viewBox="0 0 120 100" role="img" aria-label="Τρίγωνο με τρεις πλευρές"><path d="M60 7 8 91h104Z" fill="#ffd45c" stroke="#9a6b16" stroke-width="5"/><text x="60" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#553b13">2 εκ.</text><text x="28" y="80" font-size="11" font-weight="bold" fill="#553b13">2</text><text x="89" y="80" font-size="11" font-weight="bold" fill="#553b13">2</text></svg><strong>2 + 2 + 2</strong>'};
+ }
+ if(type===3){
+   return {kind:"geometry",q:"Ο κύκλος έχει πλευρές και γωνίες;",ans:"Ούτε πλευρές ούτε γωνίες",choices:["Ούτε πλευρές ούτε γωνίες","3 πλευρές","4 γωνίες","2 πλευρές"],visual:'<svg viewBox="0 0 120 100" role="img" aria-label="Κύκλος"><circle cx="60" cy="50" r="39" fill="#f4a6c8" stroke="#a84b78" stroke-width="5"/></svg><strong>Κύκλος</strong>'};
+ }
+ if(type===4){
+   const ask=Math.random()<.5;
+   return {kind:"geometry",q:ask?"Πόσες πλευρές έχει ο ρόμβος;":"Πόσες γωνίες έχει ο ρόμβος;",ans:"4",choices:["3","4","5","6"],visual:'<svg viewBox="0 0 120 100" role="img" aria-label="Ρόμβος"><path d="M60 5 111 50 60 95 9 50Z" fill="#c5a3ed" stroke="#7046a5" stroke-width="5"/></svg><strong>Ρόμβος</strong>'};
+ }
+ if(type===5){
+   return {kind:"geometry",q:"Τα δύο μισά της πεταλούδας είναι ίδια. Πώς λέγεται αυτό;",ans:"Συμμετρία",choices:["Συμμετρία","Περίμετρος","Κύκλος","Γωνία"],visual:'<svg viewBox="0 0 140 100" role="img" aria-label="Συμμετρική πεταλούδα"><path d="M70 48Q13 0 14 42Q16 76 66 56Q20 95 48 98Q67 93 70 57Q73 93 92 98Q120 95 74 56Q124 76 126 42Q127 0 70 48Z" fill="#f5bd4e" stroke="#95651d" stroke-width="3"/><path d="M70 18V91" stroke="#345b87" stroke-width="3" stroke-dasharray="4 4"/><circle cx="70" cy="47" r="5" fill="#345b87"/></svg><strong>Συμμετρία</strong>'};
  }
  let a,b,op,ans,q;
  const level=Math.min(4,Math.floor(round/5));
